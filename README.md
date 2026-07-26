@@ -24,3 +24,35 @@ This repository provides step-by-step implementations ranging from simple single
 
 ---
 
+## 📐 Mathematical Background
+
+Gradient checking uses the **centered finite difference formula** to approximate derivatives:
+
+$$\frac{\partial J}{\partial \theta} \approx \frac{J(\theta + \epsilon) - J(\theta - \epsilon)}{2\epsilon}$$
+
+where $\epsilon \approx 10^{-7}$. 
+
+To verify the analytical gradient $d\theta$ against the numerical approximation $g_{approx}$, the relative difference is computed via the L2 norm:
+
+$$\text{Difference} = \frac{\|g_{\text{analytical}} - g_{\text{approx}}\|_2}{\|g_{\text{analytical}}\|_2 + \|g_{\text{approx}}\|_2}$$
+
+* **Difference $\le 10^{-7}$**: Gradient calculation is correct.
+* **Difference $> 10^{-7}$**: Potential bug in backpropagation code.
+
+---
+
+## 🛠️ Exercises Breakdown
+
+### Exercise 1: `forward_propagation(x, theta)`
+Computes cost $J(\theta) = \theta \cdot x$.
+
+### Exercise 2: `backward_propagation(x, theta)`
+Computes derivative $\frac{\partial J}{\partial \theta} = x$.
+
+### Exercise 3: `gradient_check(x, theta, epsilon, print_msg)`
+Implements 1D gradient checking using positive/negative perturbations and evaluates relative error.
+
+### Exercise 4: `gradient_check_n(parameters, gradients, X, Y, epsilon, print_msg)`
+Iterates over all unrolled parameter vectors in a 3-layer neural network, perturbs each parameter individually by $\pm\epsilon$, and compares analytical gradients against finite differences across the model parameter space.
+
+---
